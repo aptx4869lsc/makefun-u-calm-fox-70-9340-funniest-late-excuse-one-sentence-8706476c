@@ -10,22 +10,19 @@ const SENTENCE =
 function main(): void {
   try {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    const inputFile = path.join(INPUT_DIR, 'prompt.txt');
+    const inputPath = path.join(INPUT_DIR, 'prompt.txt');
     let prompt = '';
-    if (fs.existsSync(inputFile)) {
-      prompt = fs.readFileSync(inputFile, 'utf8').trim();
+    try {
+      prompt = fs.readFileSync(inputPath, 'utf8').trim();
+    } catch {
+      prompt = '';
     }
-    const outputFile = path.join(OUTPUT_DIR, 'sentence.txt');
-    fs.writeFileSync(outputFile, SENTENCE + '\n', 'utf8');
-    const metaFile = path.join(OUTPUT_DIR, 'meta.json');
-    fs.writeFileSync(
-      metaFile,
-      JSON.stringify({ prompt: prompt || null, sentence: SENTENCE, bytes: Buffer.byteLength(SENTENCE) }, null, 2) + '\n',
-      'utf8',
-    );
+    const output = { sentence: SENTENCE, prompt: prompt };
+    fs.writeFileSync(path.join(OUTPUT_DIR, 'result.json'), JSON.stringify(output, null, 2) + '\n');
+    console.log(SENTENCE);
   } catch (err) {
-    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    fs.writeFileSync(path.join(OUTPUT_DIR, 'error.txt'), String(err) + '\n', 'utf8');
+    console.error(String(err));
+    process.exitCode = 1;
   }
 }
 
