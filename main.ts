@@ -10,13 +10,20 @@ const SENTENCE =
 function main(): void {
   try {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    const outPath = path.join(OUTPUT_DIR, 'entry.txt');
-    fs.writeFileSync(outPath, SENTENCE + '\n', 'utf8');
-  } catch {
-    // Output directory may not exist in every environment; the sentence is
-    // still emitted to stdout so the run is observable.
+    const inputFile = path.join(INPUT_DIR, 'prompt.txt');
+    let prompt = '';
+    try {
+      prompt = fs.readFileSync(inputFile, 'utf8').trim();
+    } catch {
+      prompt = '';
+    }
+    const output = { sentence: SENTENCE, prompt };
+    fs.writeFileSync(path.join(OUTPUT_DIR, 'result.json'), JSON.stringify(output, null, 2) + '\n');
+    console.log(SENTENCE);
+  } catch (err) {
+    console.error(err);
+    process.exitCode = 1;
   }
-  process.stdout.write(SENTENCE + '\n');
 }
 
 main();
