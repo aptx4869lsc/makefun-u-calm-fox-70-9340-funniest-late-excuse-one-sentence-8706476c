@@ -10,12 +10,22 @@ const SENTENCE =
 function main(): void {
   try {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    const outPath = path.join(OUTPUT_DIR, 'sentence.txt');
-    fs.writeFileSync(outPath, SENTENCE + '\n', 'utf8');
-    console.log('Wrote entry sentence to ' + outPath);
+    const inputFile = path.join(INPUT_DIR, 'prompt.txt');
+    let prompt = '';
+    if (fs.existsSync(inputFile)) {
+      prompt = fs.readFileSync(inputFile, 'utf8').trim();
+    }
+    const outputFile = path.join(OUTPUT_DIR, 'sentence.txt');
+    fs.writeFileSync(outputFile, SENTENCE + '\n', 'utf8');
+    const metaFile = path.join(OUTPUT_DIR, 'meta.json');
+    fs.writeFileSync(
+      metaFile,
+      JSON.stringify({ prompt: prompt || null, sentence: SENTENCE, bytes: Buffer.byteLength(SENTENCE) }, null, 2) + '\n',
+      'utf8',
+    );
   } catch (err) {
-    console.error('Failed to write output: ' + String(err));
-    process.exitCode = 1;
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+    fs.writeFileSync(path.join(OUTPUT_DIR, 'error.txt'), String(err) + '\n', 'utf8');
   }
 }
 
