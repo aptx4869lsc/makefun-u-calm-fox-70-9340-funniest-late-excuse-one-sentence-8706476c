@@ -10,18 +10,11 @@ const SENTENCE =
 function main(): void {
   try {
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-    const inputFile = path.join(INPUT_DIR, 'prompt.txt');
-    let prompt = '';
-    try {
-      prompt = fs.readFileSync(inputFile, 'utf8').trim();
-    } catch {
-      prompt = '';
-    }
-    const output = { sentence: SENTENCE, prompt };
-    fs.writeFileSync(path.join(OUTPUT_DIR, 'result.json'), JSON.stringify(output, null, 2) + '\n');
-    console.log(SENTENCE);
+    const outPath = path.join(OUTPUT_DIR, 'sentence.txt');
+    fs.writeFileSync(outPath, SENTENCE + '\n', 'utf8');
+    console.log('Wrote entry sentence to ' + outPath);
   } catch (err) {
-    console.error(err);
+    console.error('Failed to write output: ' + String(err));
     process.exitCode = 1;
   }
 }
