@@ -5,7 +5,7 @@ const OUTPUT_DIR = '/output';
 const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR || '/input';
 
 const SENTENCE =
-  'You told me the dog ate your homework, but the dog is sitting right there wearing your homework like a bib — so either the dog is doing your reading now, or you are doing the dog\'s eating.';
+  "You said the dog ate your homework, but the dog is right there wearing it like a bib — so which part of 'the dog did it' are we supposed to believe, the eating or the reading?";
 
 function main(): void {
   try {
